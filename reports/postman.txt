@@ -1,0 +1,93 @@
+KẾT QUẢ CHẠY POSTMAN CLI
+
+Bộ kiểm thử: HW06 | EShop API Testing
+Công cụ: Postman CLI 1.94.0
+API: http://127.0.0.1:3006
+Đối chiếu log với bản ghi request và assertion của lần chạy Postman CLI.
+
+Test case có request: 110
+Request có phản hồi HTTP: 559/559
+Request đã gửi có header X-Student-Id = 23120045: 559/559
+Assertion đạt: 492/550
+Assertion không đạt: 58/550
+
+Thống kê do Postman CLI in ra
+|                         |           executed |            failed |
+|              iterations |                  1 |                 0 |
+|                requests |                559 |                 0 |
+|            test-scripts |                559 |                 0 |
+|      prerequest-scripts |                973 |                 0 |
+|              assertions |                550 |                58 |
+| total run duration: 1 m 2.9s                                     |
+| total data received: 996.63 KB (approx)                          |
+| average response time: 6 ms [min: 2 ms, max: 140 ms, s.d.: 7 ms] |
+
+Mã phản hồi HTTP
+200 536 request
+400 4 request
+401 5 request
+403 1 request
+404 13 request
+
+Test case có ít nhất một assertion không đạt (29)
+REG-005, REG-006, REG-007, REG-009, REG-011, REG-012, REG-013, REG-014, REG-015, REG-016, REG-017, REG-018, REG-019, REG-020, REG-022, REG-023, REG-024, REG-025, REG-026, REG-027, REG-028, REG-029, REG-030, REG-031, REG-032, REG-037, REG-038, CAN-003, CAN-028
+
+Assertion không đạt theo từng request
+1. [REG-005] Bỏ trường name | HTTP 200 | Registration response matches the case
+2. [REG-005] VERIFY User IDs | HTTP 200 | Compare account IDs for the rejected registration
+3. [REG-006] Giá trị name là null | HTTP 200 | Registration response matches the case
+4. [REG-006] VERIFY User IDs | HTTP 200 | Compare account IDs for the rejected registration
+5. [REG-007] Họ tên là chuỗi rỗng | HTTP 200 | Registration response matches the case
+6. [REG-007] VERIFY User IDs | HTTP 200 | Compare account IDs for the rejected registration
+7. [REG-009] Họ tên có kiểu số | HTTP 200 | Registration response matches the case
+8. [REG-009] VERIFY User IDs | HTTP 200 | Compare account IDs for the rejected registration
+9. [REG-011] Bỏ trường email | HTTP 200 | Registration response matches the case
+10. [REG-011] VERIFY User IDs | HTTP 200 | Compare account IDs for the rejected registration
+11. [REG-012] Giá trị email là null | HTTP 200 | Registration response matches the case
+12. [REG-012] VERIFY User IDs | HTTP 200 | Compare account IDs for the rejected registration
+13. [REG-013] Email là chuỗi rỗng | HTTP 200 | Registration response matches the case
+14. [REG-013] VERIFY User IDs | HTTP 200 | Compare account IDs for the rejected registration
+15. [REG-014] Email thiếu ký tự @ | HTTP 200 | Registration response matches the case
+16. [REG-014] VERIFY User IDs | HTTP 200 | Compare account IDs for the rejected registration
+17. [REG-015] Email thiếu phần tên hộp thư | HTTP 200 | Registration response matches the case
+18. [REG-015] VERIFY User IDs | HTTP 200 | Compare account IDs for the rejected registration
+19. [REG-016] Email thiếu phần tên miền | HTTP 200 | Registration response matches the case
+20. [REG-016] VERIFY User IDs | HTTP 200 | Compare account IDs for the rejected registration
+21. [REG-017] Email có hai ký tự @ | HTTP 200 | Registration response matches the case
+22. [REG-017] VERIFY User IDs | HTTP 200 | Compare account IDs for the rejected registration
+23. [REG-018] Email chứa khoảng trắng bên trong tên hộp thư | HTTP 200 | Registration response matches the case
+24. [REG-018] VERIFY User IDs | HTTP 200 | Compare account IDs for the rejected registration
+25. [REG-019] Email đã đăng ký chính xác trước đó | HTTP 200 | Registration response matches the case
+26. [REG-019] VERIFY User IDs | HTTP 200 | Compare account IDs for the rejected registration
+27. [REG-020] Email có tên miền kết thúc bằng dấu chấm | HTTP 200 | Registration response matches the case
+28. [REG-020] VERIFY User IDs | HTTP 200 | Compare account IDs for the rejected registration
+29. [REG-022] Email có kiểu số | HTTP 200 | Registration response matches the case
+30. [REG-022] VERIFY User IDs | HTTP 200 | Compare account IDs for the rejected registration
+31. [REG-023] Bỏ trường password | HTTP 200 | Registration response matches the case
+32. [REG-023] VERIFY User IDs | HTTP 200 | Compare account IDs for the rejected registration
+33. [REG-024] Giá trị password là null | HTTP 200 | Registration response matches the case
+34. [REG-024] VERIFY User IDs | HTTP 200 | Compare account IDs for the rejected registration
+35. [REG-025] Mật khẩu là chuỗi rỗng | HTTP 200 | Registration response matches the case
+36. [REG-025] VERIFY User IDs | HTTP 200 | Compare account IDs for the rejected registration
+37. [REG-026] Mật khẩu dài 7 ký tự với đủ nhóm ký tự | HTTP 200 | Registration response matches the case
+38. [REG-026] VERIFY User IDs | HTTP 200 | Compare account IDs for the rejected registration
+39. [REG-027] Mật khẩu thiếu chữ hoa | HTTP 200 | Registration response matches the case
+40. [REG-027] VERIFY User IDs | HTTP 200 | Compare account IDs for the rejected registration
+41. [REG-028] Mật khẩu thiếu chữ thường | HTTP 200 | Registration response matches the case
+42. [REG-028] VERIFY User IDs | HTTP 200 | Compare account IDs for the rejected registration
+43. [REG-029] Mật khẩu thiếu chữ số | HTTP 200 | Registration response matches the case
+44. [REG-029] VERIFY User IDs | HTTP 200 | Compare account IDs for the rejected registration
+45. [REG-030] Mật khẩu chỉ dùng # làm ký tự đặc biệt | HTTP 200 | Registration response matches the case
+46. [REG-030] VERIFY User IDs | HTTP 200 | Compare account IDs for the rejected registration
+47. [REG-031] Mật khẩu thiếu hoàn toàn ký tự đặc biệt | HTTP 200 | Registration response matches the case
+48. [REG-031] VERIFY User IDs | HTTP 200 | Compare account IDs for the rejected registration
+49. [REG-032] Mật khẩu có kiểu số | HTTP 200 | Registration response matches the case
+50. [REG-032] VERIFY User IDs | HTTP 200 | Compare account IDs for the rejected registration
+51. [REG-037] Từ chối mảng JSON chứa dữ liệu của một tài khoản | HTTP 200 | Registration response matches the case
+52. [REG-037] VERIFY User IDs | HTTP 200 | Compare account IDs for the rejected registration
+53. [REG-038] Từ chối họ tên kiểu boolean false | HTTP 200 | Registration response matches the case
+54. [REG-038] VERIFY User IDs | HTTP 200 | Compare account IDs for the rejected registration
+55. [CAN-003] Người dùng yêu cầu hủy đơn shipping | HTTP 200 | Cancel response matches the case
+56. [CAN-003] VERIFY Read order after request | HTTP 200 | Order snapshot: shipping
+57. [CAN-028] Đơn chuyển shipping trước khi người dùng hủy | HTTP 200 | Cancel response matches the case
+58. [CAN-028] VERIFY Read order after request | HTTP 200 | Order snapshot: shipping

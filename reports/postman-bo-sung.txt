@@ -1,0 +1,26 @@
+KẾT QUẢ CHẠY BỔ SUNG POSTMAN CLI
+
+API thử nghiệm: http://127.0.0.1:3009
+Mã ca: CAN-019 và DEL-029
+Request thực tế có HTTP 200 và X-Student-Id = 23120045: 8/8
+Assertion: 8 đạt, 0 lỗi
+
+Các request và assertion theo thứ tự thực thi
+- SETUP Sign in as fixture administrator | POST | HTTP 200 | Signed in as the designated admin: passed
+- [CAN-019] SETUP Create administrator own order | POST | HTTP 200 | Checkout creates a sample order for the signed-in account: passed
+- [CAN-019] SETUP Verify own pending order | GET | HTTP 200 | The exact order belongs to the administrator and is pending: passed
+- [CAN-019] Cancel administrator own order via personal endpoint | PUT | HTTP 200 | Personal cancellation has a readable response: passed
+- [CAN-019] VERIFY Read same order in personal history | GET | HTTP 200 | The exact order still belongs to the signed-in account: passed
+- [DEL-029] SETUP Verify two distinct sample administrators | GET | HTTP 200 | Operator and designated disposable account are distinct admins: passed
+- [DEL-029] Delete the different disposable administrator | DELETE | HTTP 200 | Administrator deletion has a readable response: passed
+- [DEL-029] VERIFY Operator and target in admin user list | GET | HTTP 200 | Acting administrator still appears in the user list: passed
+
+Quan sát từ console của Postman
+- [CAN-019] Before cancellation: own order 1, pending
+- [CAN-019] HTTP 200 | Order canceled successfully
+- [CAN-019] After cancellation: own order 1, canceled
+- [DEL-029] Confirmed different admin fixture 3
+- [DEL-029] HTTP 200 | User deleted
+- [DEL-029] Operator present; target absent
+
+Excel ghi OBSERVED cho hai ca vì đặc tả chưa xác định rõ quy tắc riêng theo vai trò trong hai tình huống này.
