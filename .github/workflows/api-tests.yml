@@ -1,0 +1,94 @@
+name: HW06 API Tests
+
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: "Test scope"
+        type: choice
+        options:
+          - smoke
+          - full
+        default: full
+
+permissions:
+  contents: read
+
+jobs:
+  api-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TEST_SCOPE: ${{ inputs.scope || 'smoke' }}
+      BASE_URL: http://127.0.0.1:3000
+      STUDENT_ID: '23120045'
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Install EShop and Newman
+        run: |
+          npm ci --prefix backend
+          npm install --prefix "$RUNNER_TEMP/hw06-tools" \
+            --no-save --package-lock=false \
+            newman@6.2.3 newman-reporter-htmlextra@1.23.1
+
+      - name: Start EShop and run Newman
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ci-artifacts
+
+          backend_dir="$(mktemp -d "$RUNNER_TEMP/eshop.XXXXXX")"
+          cp backend/server.js backend/database.js "$backend_dir/"
+          ln -s "$GITHUB_WORKSPACE/backend/node_modules" "$backend_dir/node_modules"
+
+          node "$backend_dir/server.js" > "$RUNNER_TEMP/eshop.log" 2>&1 &
+          api_pid=$!
+          trap 'kill "$api_pid" 2>/dev/null || true' EXIT
+
+          ready=0
+          for attempt in {1..30}; do
+            if curl --fail --silent --max-time 2 -H "X-Student-Id: $STUDENT_ID" \
+              "$BASE_URL/api/products" > "$backend_dir/products.json" &&
+              node -e 'const products = require(process.argv[1]); if (!Array.isArray(products) || products.length === 0) process.exit(1)' \
+                "$backend_dir/products.json" 2>/dev/null; then
+              ready=1
+              break
+            fi
+            if ! kill -0 "$api_pid" 2>/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+
+          if [[ "$ready" != 1 ]]; then
+            cat "$RUNNER_TEMP/eshop.log"
+            exit 1
+          fi
+
+          node ci/select-collection.cjs "$TEST_SCOPE" "$RUNNER_TEMP/collection.json"
+
+          "$RUNNER_TEMP/hw06-tools/node_modules/.bin/newman" run \
+            "$RUNNER_TEMP/collection.json" \
+            -e postman/HW06.newman_local.postman_environment.json \
+            --env-var "baseUrl=$BASE_URL" \
+            --env-var "studentId=$STUDENT_ID" \
+            --timeout-request 10000 \
+            --timeout 180000 \
+            -r cli,htmlextra \
+            --reporter-htmlextra-export ci-artifacts/newman.html \
+            --reporter-htmlextra-skipSensitiveData
+
+      - name: Save Newman report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: newman-${{ env.TEST_SCOPE }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ci-artifacts/newman.html
+          if-no-files-found: warn
